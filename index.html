@@ -1,6 +1,32 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+/* =====================================================================
+   ⚙️ إعدادات الموقع — عدّل هنا بس (ده المكان الوحيد اللي محتاج تلمسه)
+   SITE CONFIG — the only block a client needs to edit.
+   - name / phone / tagline / address / hours: بيظهروا في كل الموقع
+   - phone: رقم واتساب بالشكل المصري 01xxxxxxxxx
+   - color: اللون الأساسي (أزرق) / accent: لون الأزرار المهمة والعروض (مرجاني)
+     اكتب الألوان بصيغة HEX زي #1259a8
+   - ADMIN_PIN: كلمة سر لوحة التخصيص. افتح الموقع بالشكل  ...#admin  واكتب الـ PIN
+     (غيّر الـ PIN ده قبل التسليم). ملحوظة: لوحة التخصيص بتحفظ على الجهاز اللي بتفتحه
+     بس، فالتغيير اللي يظهر لكل الزوار لازم يتعمل هنا في الملف.
+   ===================================================================== */
+window.SITE_CONFIG = {
+  name: "صيدلية النور",
+  phone: "01067763081",
+  tagline: "دواك ودكتورك في مكان واحد",
+  address: "مكان الصيدلية هنا — العنوان التفصيلي بيتحط في النسخة النهائية",
+  hours: "السبت — الخميس: 9 الصبح لـ 12 بالليل · الجمعة: 2 العصر لـ 12 بالليل",
+  hoursShort: "لحد 12 بالليل",
+  clinicHours: "العيادة من 5 العصر لـ 11 بالليل، والدكتور يأكد الميعاد على واتساب.",
+  color: "#1259a8",   /* اللون الأساسي */
+  accent: "#ff7a59"   /* لون الأزرار المهمة والعروض */
+};
+window.ADMIN_PIN = "2580"; /* غيّره */
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>صيدلية النور | دواك ودكتورك في مكان واحد — طلب أونلاين وعيادة</title>
@@ -348,7 +374,7 @@ footer a:hover{color:#8ec5ff}
     </nav>
     <div class="nav-side">
       <a class="btn btn-primary btn-sm" href="#booking">احجز عند دكتور</a>
-      <button class="icon-btn" id="settingsBtn" aria-label="تخصيص الصفحة" title="تخصيص (للعرض)">
+      <button class="icon-btn" id="settingsBtn" hidden style="display:none" aria-label="تخصيص الصفحة" title="تخصيص (للمسؤول)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
       </button>
       <button class="icon-btn" id="cartBtn" aria-label="السلة">
@@ -745,11 +771,7 @@ function toast(msg){
 
 /* ============ config (settings panel) ============ */
 const CFG_KEY = "nour_cfg_v1";
-const CFG_DEFAULT = {name:"صيدلية النور", phone:"01067763081", tagline:"دواك ودكتورك في مكان واحد",
-  address:"مكان الصيدلية هنا — العنوان التفصيلي بيتحط في النسخة النهائية",
-  hours:"السبت — الخميس: 9 الصبح لـ 12 بالليل · الجمعة: 2 العصر لـ 12 بالليل",
-  hoursShort:"لحد 12 بالليل", clinicHours:"العيادة من 5 العصر لـ 11 بالليل، والدكتور يأكد الميعاد على واتساب.",
-  color:"#1259a8", accent:"#ff7a59"};
+const CFG_DEFAULT = Object.assign({}, window.SITE_CONFIG); /* القيم الأصلية جاية من بلوك الإعدادات اللي فوق */
 let CFG = Object.assign({}, CFG_DEFAULT, JSON.parse(localStorage.getItem(CFG_KEY) || "{}"));
 
 function waNumber(){
@@ -1093,7 +1115,21 @@ $("#bookForm").addEventListener("submit", e => {
 });
 
 /* ============ settings panel ============ */
-$("#settingsBtn").addEventListener("click", () => { $("#settingsModal").classList.add("on"); document.body.style.overflow = "hidden"; });
+const openSettings = () => { $("#settingsModal").classList.add("on"); document.body.style.overflow = "hidden"; };
+$("#settingsBtn").addEventListener("click", openSettings);
+/* الترس مخفي عن الزوار. بيظهر بس لو الرابط فيه #admin وكتبت الـ PIN الصح */
+function adminCheck(){
+  if (location.hash !== "#admin") return;
+  if (sessionStorage.getItem("nour_admin") !== "1") {
+    const p = prompt("PIN لوحة التخصيص:");
+    if (p !== window.ADMIN_PIN) { toast("PIN غلط"); return; }
+    sessionStorage.setItem("nour_admin", "1");
+  }
+  const b = $("#settingsBtn"); b.hidden = false; b.style.display = "";
+  openSettings();
+}
+window.addEventListener("hashchange", adminCheck);
+adminCheck();
 $("#stSave").addEventListener("click", () => {
   CFG.name = $("#stName").value.trim() || CFG_DEFAULT.name;
   CFG.phone = $("#stPhone").value.trim() || CFG_DEFAULT.phone;
