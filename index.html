@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صيدلية النور | دواك ودكتورك في مكان واحد — طلب أونلاين وعيادة</title>
+<meta name="description" content="صيدلية النور: اطلب دواك على واتساب، ارفع الروشتة، واحجز عند دكتور في العيادة اللي جوه الصيدلية. نموذج تجريبي للعرض.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b6b5b'/%3E%3Cpath d='M42 22h16v20h20v16H58v20H42V58H22V42h20z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0b6b5b; --green-2:#0e8a74; --mint:#e9f7f3; --mint-2:#d6efe8;
+  --ink:#0f2b26; --body:#26332f; --mut:#63736e; --line:#dcebe6;
+  --amber:#f2a03d; --amber-d:#c97d1d; --white:#fff; --sand:#fbfdfc;
+  --danger:#d9534f; --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--sand);color:var(--body);font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.75;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4{line-height:1.35;font-weight:800;color:var(--ink)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.sec{padding:clamp(46px,6vw,84px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.1em;color:var(--green-2);text-transform:uppercase}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.5rem,3.2vw,2.3rem)}
+.sec-head p{color:var(--mut);max-width:62ch;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:12px;font-weight:800;font-size:.94rem;transition:.22s;border:1px solid transparent;white-space:nowrap}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 14px 26px -16px rgba(11,107,91,.9)}
+.btn-green:hover{background:var(--green-2);transform:translateY(-2px)}
+.btn-amber{background:var(--amber);color:#3a2405;box-shadow:0 14px 26px -16px rgba(242,160,61,.95)}
+.btn-amber:hover{transform:translateY(-2px)}
+.btn-line{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-line:hover{border-color:var(--green-2);color:var(--green)}
+.btn-sm{padding:9px 16px;font-size:.82rem;border-radius:10px}
+
+#demoBar{background:var(--green);color:#dff3ee;font-size:.8rem;text-align:center;padding:8px 14px}
+#demoBar b{color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,253,252,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:76px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo .mark{width:44px;height:44px;border-radius:13px;background:var(--green);display:grid;place-items:center;box-shadow:0 12px 22px -16px rgba(11,107,91,.9)}
+.logo .mark svg{width:24px;height:24px}
+.logo b{display:block;font-size:1.05rem;color:var(--ink);line-height:1.3}
+.logo span{display:block;font-size:.72rem;color:var(--mut);letter-spacing:.08em}
+.menu{display:flex;gap:4px;align-items:center}
+.menu a{padding:9px 13px;border-radius:10px;font-size:.9rem;font-weight:600;color:#3a4b46;transition:.2s}
+.menu a:hover{background:var(--mint);color:var(--green)}
+.nav-side{display:flex;align-items:center;gap:10px}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--green)}
+.icon-btn svg{width:20px;height:20px}
+.cart-count{position:absolute;inset:-6px -6px auto auto;min-width:20px;height:20px;border-radius:999px;background:var(--amber);color:#3a2405;font-size:.68rem;font-weight:900;display:grid;place-items:center;padding:0 5px}
+#burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;place-items:center}
+#burger i{display:block;width:18px;height:2px;background:var(--green);position:relative}
+#burger i::before,#burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--green)}
+#burger i::before{top:-6px}#burger i::after{top:6px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,var(--mint) 0%,#f4fbf9 70%,var(--sand) 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-120px -160px auto auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(14,138,116,.16),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,4vw,52px);align-items:center;padding:clamp(34px,5vw,64px) 0 clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3.1rem);margin:12px 0 14px}
+.hero h1 em{font-style:normal;color:var(--green-2)}
+.hero p.lead{color:#42524d;max-width:52ch;font-size:1rem}
+.searchbar{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 16px;margin-top:22px;box-shadow:0 20px 40px -34px rgba(11,107,91,.8);max-width:520px}
+.searchbar svg{width:20px;height:20px;color:var(--mut);flex:0 0 auto}
+.searchbar input{flex:1;border:0;outline:0;font-family:inherit;font-size:.95rem;padding:10px 4px;background:transparent;color:var(--ink);min-width:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:16px;margin-top:22px;font-size:.84rem;color:#4b5b56}
+.hero-trust span{display:inline-flex;align-items:center;gap:7px}
+.hero-trust svg{width:17px;height:17px;color:var(--green-2)}
+.hero-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 40px 70px -50px rgba(11,107,91,.7)}
+.hero-card .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.hero-card .row:last-of-type{border-bottom:0}
+.hero-card .row b{font-size:.92rem;color:var(--ink)}
+.hero-card .row small{display:block;font-size:.76rem;color:var(--mut)}
+.hero-card .pill{font-size:.72rem;font-weight:800;color:var(--green);background:var(--mint);border-radius:999px;padding:4px 10px}
+.hero-card .head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hero-card .head .dot{width:10px;height:10px;border-radius:50%;background:#3cc98f;box-shadow:0 0 0 4px rgba(60,201,143,.18)}
+.hero-card .head b{font-size:.95rem;color:var(--ink)}
+.hero-card .head span{font-size:.74rem;color:var(--mut);margin-inline-start:auto}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:-26px;position:relative;z-index:5}
+.svc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:.25s}
+.svc:hover{transform:translateY(-3px);box-shadow:0 28px 44px -40px rgba(11,107,91,.9);border-color:var(--mint-2)}
+.svc .ic{width:44px;height:44px;border-radius:13px;background:var(--mint);display:grid;place-items:center;color:var(--green)}
+.svc .ic svg{width:22px;height:22px}
+.svc b{font-size:.98rem;color:var(--ink)}
+.svc small{color:var(--mut);font-size:.82rem;line-height:1.6}
+
+/* meds */
+.meds-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.83rem;font-weight:700;color:#3f504b;transition:.2s}
+.chips button.on{background:var(--green);border-color:var(--green);color:#fff}
+.meds-search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-width:240px}
+.meds-search svg{width:18px;height:18px;color:var(--mut)}
+.meds-search input{border:0;outline:0;font-family:inherit;font-size:.88rem;background:transparent;width:100%;color:var(--ink)}
+.grid-meds{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.med{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:.25s;position:relative}
+.med:hover{border-color:var(--mint-2);box-shadow:0 26px 40px -38px rgba(11,107,91,.9);transform:translateY(-3px)}
+.med .thumb{height:92px;border-radius:12px;background:linear-gradient(140deg,var(--mint),#f7fdfb);display:grid;place-items:center;color:var(--green-2);font-weight:900;font-size:.8rem;letter-spacing:.06em;position:relative;overflow:hidden}
+.med .thumb::after{content:"";position:absolute;inset:auto -30% -60% auto;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(14,138,116,.18),transparent 70%)}
+.med h4{font-size:.94rem;line-height:1.5}
+.med .desc{font-size:.78rem;color:var(--mut);line-height:1.6;min-height:38px}
+.med .bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.med .price{font-weight:900;color:var(--ink);font-size:.95rem}
+.med .price small{font-weight:600;color:var(--mut);font-size:.72rem}
+.med .tag{position:absolute;inset:12px auto auto 12px;font-size:.66rem;font-weight:800;color:var(--amber-d);background:#fff6e8;border-radius:999px;padding:3px 8px}
+.med button.add{border:1px solid var(--green);color:var(--green);border-radius:9px;padding:7px 12px;font-size:.78rem;font-weight:800;background:#fff;transition:.2s}
+.med button.add:hover{background:var(--green);color:#fff}
+.med button.add.added{background:var(--mint);border-color:var(--mint-2);color:var(--green)}
+.empty{grid-column:1/-1;text-align:center;padding:34px;color:var(--mut);font-size:.9rem;background:#fff;border:1px dashed var(--line);border-radius:14px}
+
+/* cart drawer */
+.drawer{position:fixed;inset:0;z-index:95;display:none}
+.drawer.on{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(8,30,26,.5);backdrop-filter:blur(3px)}
+.drawer .panel{position:absolute;inset:0 0 0 auto;width:min(400px,92vw);background:#fff;display:flex;flex-direction:column;animation:slide .28s ease}
+@keyframes slide{from{transform:translateX(-40px);opacity:.4}to{transform:none;opacity:1}}
+.drawer .dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer .dhead b{font-size:1rem;color:var(--ink)}
+.drawer .dhead button{width:36px;height:36px;border-radius:10px;background:var(--mint);color:var(--green)}
+.drawer .items{flex:1;overflow:auto;padding:14px 20px;display:flex;flex-direction:column;gap:12px}
+.ci{display:grid;grid-template-columns:1fr auto;gap:6px 10px;border-bottom:1px dashed var(--line);padding-bottom:12px}
+.ci b{font-size:.88rem;color:var(--ink)}
+.ci small{font-size:.76rem;color:var(--mut)}
+.ci .qty{display:flex;align-items:center;gap:8px;grid-column:1;margin-top:4px}
+.ci .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);color:var(--green);font-weight:900}
+.ci .qty span{font-size:.85rem;font-weight:800;color:var(--ink);min-width:18px;text-align:center}
+.ci .line-price{font-size:.85rem;font-weight:800;color:var(--ink);grid-row:1/3;align-self:center}
+.drawer .dfoot{padding:16px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:var(--sand)}
+.drawer .tot{display:flex;justify-content:space-between;font-size:.95rem}
+.drawer .tot b{color:var(--ink);font-size:1.05rem}
+.drawer .note{font-size:.74rem;color:var(--mut);line-height:1.6}
+.drawer .empty-cart{text-align:center;color:var(--mut);font-size:.88rem;padding:30px 0}
+
+/* clinic */
+.clinic{background:var(--mint);position:relative;overflow:hidden}
+.clinic::before{content:"";position:absolute;inset:auto auto -180px -140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(14,138,116,.14),transparent 70%)}
+.doc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.doc-tabs button{padding:9px 16px;border-radius:999px;border:1px solid rgba(11,107,91,.2);background:#fff;font-size:.83rem;font-weight:700;color:#3f504b;transition:.2s}
+.doc-tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:.25s}
+.doc:hover{transform:translateY(-3px);box-shadow:0 30px 46px -42px rgba(11,107,91,.9)}
+.doc .top{display:flex;gap:12px;align-items:center}
+.doc .av{width:54px;height:54px;border-radius:16px;background:linear-gradient(150deg,var(--mint-2),#fff);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:1.1rem;border:1px solid var(--line)}
+.doc h4{font-size:.98rem}
+.doc .spec{font-size:.78rem;color:var(--green-2);font-weight:700}
+.doc .info{display:grid;gap:6px;font-size:.8rem;color:#4c5c57}
+.doc .info span{display:flex;align-items:center;gap:8px}
+.doc .info svg{width:15px;height:15px;color:var(--green-2);flex:0 0 auto}
+.doc .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px dashed var(--line);margin-top:auto}
+.doc .fee{font-size:.82rem;font-weight:800;color:var(--ink)}
+.doc .fee small{display:block;font-size:.7rem;color:var(--mut);font-weight:600}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr .95fr;gap:26px;align-items:start}
+.book-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:12px}
+.book-form h3{font-size:1.1rem}
+.book-form p{font-size:.84rem;color:var(--mut)}
+.book-form label{font-size:.8rem;font-weight:700;color:#3f504b;display:block;margin-bottom:4px}
+.book-form input,.book-form select,.book-form textarea{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--line);font-family:inherit;font-size:.88rem;color:var(--ink);background:var(--sand)}
+.book-form input:focus,.book-form select:focus,.book-form textarea:focus{outline:2px solid var(--mint-2);border-color:var(--green-2)}
+.book-side{display:grid;gap:14px}
+.benefit{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.benefit .ic{width:38px;height:38px;border-radius:11px;background:var(--mint);color:var(--green);display:grid;place-items:center;flex:0 0 auto}
+.benefit b{font-size:.9rem;color:var(--ink);display:block}
+.benefit small{font-size:.8rem;color:var(--mut);line-height:1.6}
+
+/* offers */
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.offer{background:linear-gradient(150deg,#fff,#f6fdfa);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.offer::after{content:"";position:absolute;inset:-40px -40px auto auto;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(242,160,61,.18),transparent 70%)}
+.offer .save{display:inline-block;font-size:.72rem;font-weight:900;color:#3a2405;background:var(--amber);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.offer h4{font-size:1rem;margin-bottom:6px}
+.offer p{font-size:.82rem;color:var(--mut)}
+.offer .price{margin-top:12px;font-weight:900;color:var(--ink)}
+.offer .price s{font-weight:600;color:var(--mut);font-size:.82rem;margin-inline-start:6px}
+
+/* info + reviews + footer */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.info{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.info b{display:block;font-size:.95rem;color:var(--ink);margin-bottom:8px}
+.info p,.info li{font-size:.85rem;color:#4c5c57}
+.info ul{list-style:none;display:grid;gap:6px}
+.info li::before{content:"•";color:var(--green-2);font-weight:900;margin-inline-end:8px}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.rev .stars{color:var(--amber-d);letter-spacing:3px;font-size:.9rem}
+.rev p{font-size:.87rem;color:#42524d}
+.rev .who{display:flex;align-items:center;gap:9px;font-size:.8rem;color:var(--mut);margin-top:auto}
+.rev .who i{width:32px;height:32px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-style:normal;font-weight:900;font-size:.78rem}
+
+footer{background:#08211d;color:#9dbdb5;padding:44px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px}
+footer h4{color:#fff;font-size:.92rem;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px;font-size:.85rem}
+footer a:hover{color:#7fe0c6}
+.foot-bottom{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.76rem}
+.float-wa{position:fixed;inset:auto 18px 18px auto;z-index:70;display:inline-flex;align-items:center;gap:10px;background:#1f9d55;color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;font-size:.86rem;box-shadow:0 18px 34px -16px rgba(31,157,85,.9);transition:.25s}
+.float-wa:hover{transform:translateY(-3px)}
+.float-wa svg{width:20px;height:20px}
+.toast{position:fixed;inset:auto 50% 22px auto;transform:translateX(50%) translateY(18px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:.84rem;opacity:0;pointer-events:none;transition:.3s;z-index:100}
+.toast.on{opacity:1;transform:translateX(50%)}
+
+@media(max-width:980px){
+  .hero-grid,.book,.foot-grid{grid-template-columns:1fr}
+  .services{margin-top:0;padding-top:26px}
+  .menu{display:none;position:absolute;inset:76px 0 auto 0;background:#fff;flex-direction:column;align-items:stretch;padding:10px;gap:2px;border-bottom:1px solid var(--line);box-shadow:0 26px 40px -34px #000}
+  .menu.on{display:flex}
+  .menu a{padding:12px 14px;border-radius:10px}
+  #burger{display:grid}
+  .nav-side .btn{display:none}
+  .meds-tools{flex-direction:column;align-items:stretch}
+  .meds-search{min-width:0}
+  .float-wa span{display:none}
+  .float-wa{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="demoBar">نموذج تجريبي (Demo) — أسماء الأدوية والأطباء والأسعار أمثلة للعرض · <b>واتساب 01067763081</b></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 3h4v6h6v4h-6v6h-4v-6H4V9h6z"/></svg></span>
+      <span><b>صيدلية النور</b><span>دواك ودكتورك في مكان واحد</span></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#meds">الأدوية</a>
+      <a href="#clinic">العيادة والأطباء</a>
+      <a href="#offers">العروض</a>
+      <a href="#booking">احجز</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div class="nav-side">
+      <a class="btn btn-green btn-sm" href="#booking">احجز عند دكتور</a>
+      <button class="icon-btn" id="cartBtn" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h2.4l2.4 12.2h11.4L21 7H6"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button id="burger" aria-label="القائمة"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">صيدلية · عيادة · توصيل</span>
+        <h1>دواك ودكتورك <em>في مكان واحد</em>.</h1>
+        <p class="lead">دوّر على الدوا، ضيفه للسلة، وابعت الطلب على واتساب. أو احجز عند دكتور من العيادة اللي جوه الصيدلية — كله من نفس المكان، ومن غير ما تطلع من البيت.</p>
+        <form class="searchbar" id="heroSearch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input type="text" id="heroSearchInput" placeholder="اكتب اسم الدوا أو الشركة (مثال: بنادول)">
+          <button class="btn btn-green btn-sm" type="submit">دوّر</button>
+        </form>
+        <div class="hero-actions">
+          <a class="btn btn-amber" id="waOrderTop" href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+          <a class="btn btn-line" href="#clinic">شوف الأطباء</a>
+        </div>
+        <div class="hero-trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 12 5 5L20 6"/></svg> توصيل نفس اليوم</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 12 5 5L20 6"/></svg> ارفع الروشتة على واتساب</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 12 5 5L20 6"/></svg> دفع عند الاستلام</span>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="head"><span class="dot"></span><b>الصيدلية مفتوحة</b><span>لحد 12 بالليل</span></div>
+        <div class="row"><div><b>طلب دوا على واتساب</b><small>ابعتهالي وأنا أجهزه</small></div><span class="pill">3 دقايق</span></div>
+        <div class="row"><div><b>حجز عيادة</b><small>باطنة · أسنان · أطفال</small></div><span class="pill">نفس اليوم</span></div>
+        <div class="row"><div><b>قياس ضغط وسكر</b><small>من غير معاد</small></div><span class="pill">داخل الصيدلية</span></div>
+        <div class="row"><div><b>توصيل لحد البيت</b><small>من 40 جنيه حسب المنطقة</small></div><span class="pill">حتى 10 كم</span></div>
+      </aside>
+    </div>
+    <div class="services">
+      <article class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3h4v6h6v4h-6v6h-4v-6H4V9h6z"/></svg></span><b>طلب دوا</b><small>اختار من الأدوية واضيف للسلة، والطلب يروح واتساب جاهز.</small></article>
+      <article class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/></svg></span><b>ارفع الروشتة</b><small>صوّر الروشتة وابعتها على واتساب، والصيدلي يجهزلك الطلب.</small></article>
+      <article class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><b>عيادة جوه الصيدلية</b><small>أطباء بتخصصات مختلفة، والحجز بضغطة على واتساب.</small></article>
+      <article class="svc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2-6 3 12 2-6h7"/></svg></span><b>قياس ومتابعة</b><small>ضغط وسكر ووزن، مع تنبيه لمواعيد الدوا المتكررة.</small></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="meds">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">الأدوية</span>
+      <h2>اختار دواك من المنيو</h2>
+      <p>الأسعار والمنتجات هنا أمثلة للعرض. صاحب الصيدلية يحدّد الأدوية والأسعار الحقيقية، وأنا بضيفها في نفس الصفحة.</p>
+    </div>
+    <div class="meds-tools">
+      <div class="chips" id="medChips">
+        <button class="on" data-cat="all">الكل</button>
+        <button data-cat="pain">مسكنات</button>
+        <button data-cat="cold">برد وحساسية</button>
+        <button data-cat="digest">جهاز هضمي</button>
+        <button data-cat="vit">فيتامينات</button>
+        <button data-cat="skin">جلدية</button>
+        <button data-cat="baby">أطفال</button>
+        <button data-cat="care">عناية شخصية</button>
+      </div>
+      <div class="meds-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input type="text" id="medSearch" placeholder="دوّر بالاسم…">
+      </div>
+    </div>
+    <div class="grid-meds" id="medGrid"></div>
+  </div>
+</section>
+
+<div class="drawer" id="drawer">
+  <div class="scrim" data-close></div>
+  <aside class="panel">
+    <div class="dhead"><b>طلبك</b><button data-close aria-label="إغلاق">✕</button></div>
+    <div class="items" id="cartItems"></div>
+    <div class="dfoot">
+      <div class="tot"><span>الإجمالي</span><b id="cartTotal">0 جنيه</b></div>
+      <div class="note">التوصيل بيتحدد حسب المنطقة. الطلب مش بيتم على الموقع — بيتبعت رسالة واتساب للصيدلية، وهي اللي تأكد الطلب والسعر النهائي.</div>
+      <a class="btn btn-green" id="waOrder" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+      <button class="btn btn-line btn-sm" id="clearCart">فضّي السلة</button>
+    </div>
+  </aside>
+</div>
+
+<section class="sec clinic" id="clinic">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">العيادة</span>
+      <h2>أطباء جوه الصيدلية</h2>
+      <p>العيادة جواها تخصصات مختلفة، وكل دكتور ليه مواعيد ورسوم كشف. الحجز على واتساب، والدفع في العيادة. الأسماء والمواعيد هنا أمثلة.</p>
+    </div>
+    <div class="doc-tabs" id="docTabs">
+      <button class="on" data-s="all">كل التخصصات</button>
+      <button data-s="internal">باطنة</button>
+      <button data-s="dental">أسنان</button>
+      <button data-s="kids">أطفال</button>
+      <button data-s="ent">أنف وأذن</button>
+      <button data-s="skin">جلدية</button>
+      <button data-s="women">نساء وتوليد</button>
+    </div>
+    <div class="docs" id="docGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="booking">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">احجز</span>
+      <h2>احجز عند دكتور أو اطلب دوا</h2>
+      <p>املا البيانات، والزرار هيجهزلك رسالة واتساب فيها كل حاجة — تبعتها في ثانية. (النموذج تجريبي ومش بيسجل على سيرفر.)</p>
+    </div>
+    <div class="book">
+      <form class="book-form" id="bookForm">
+        <h3>حجز عيادة</h3>
+        <p>اختار التخصص واليوم اللي يناسبك.</p>
+        <div><label for="fName">الاسم</label><input id="fName" type="text" placeholder="اسمك" required></div>
+        <div><label for="fPhone">رقم الموبايل</label><input id="fPhone" type="tel" placeholder="01xxxxxxxxx" required></div>
+        <div><label for="fSpec">التخصص</label>
+          <select id="fSpec">
+            <option>باطنة</option><option>أسنان</option><option>أطفال</option>
+            <option>أنف وأذن وحنجرة</option><option>جلدية</option><option>نساء وتوليد</option>
+          </select>
+        </div>
+        <div><label for="fDay">اليوم المناسب</label>
+          <select id="fDay"><option>النهاردة</option><option>بكرة</option><option>أي يوم في الأسبوع</option></select>
+        </div>
+        <div><label for="fNote">ملاحظة (اختياري)</label><textarea id="fNote" rows="2" placeholder="مثال: عندي كحة من 3 أيام"></textarea></div>
+        <button class="btn btn-green" type="submit">جهّز رسالة الحجز</button>
+      </form>
+      <div class="book-side">
+        <div class="benefit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>الحجز في دقيقة</b><small>مش محتاج تسجل حساب. اكتب اسمك ورقمك وابعت الرسالة.</small></div></div>
+        <div class="benefit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 3v4M16 3v4M4 11h16"/></svg></span><div><b>مواعيد مرنة</b><small>العيادة شغالة من 5 العصر لـ 11 بالليل، والدكتور بيأكد الميعاد على واتساب.</small></div></div>
+        <div class="benefit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l5 5v5h-3"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M3 7v11h2"/></svg></span><div><b>توصيل الدوا</b><small>لو الدوا مش موجود، الصيدلي يقترح البديل ويوصله لك.</small></div></div>
+        <div class="benefit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></span><div><b>مكان واحد</b><small>الصيدلية والعيادة في نفس العنوان، فمش هتلف بين مكانين.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="offers">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">العروض</span>
+      <h2>عروض الصيدلية</h2>
+      <p>أمثلة على شكل العروض — صاحب الصيدلية يحدد العروض الحقيقية ومدتها.</p>
+    </div>
+    <div class="offers">
+      <article class="offer"><span class="save">وفّر 15%</span><h4>باكيت الشتاء</h4><p>فيتامين C + زنك + مسكن للبرد، مناسب لبداية الشتا.</p><div class="price">170 جنيه <s>200</s></div></article>
+      <article class="offer"><span class="save">وفّر 25 جنيه</span><h4>قياس ومتابعة</h4><p>قياس ضغط وسكر مرتين في الشهر مع تسجيل النتايج.</p><div class="price">75 جنيه <s>100</s></div></article>
+      <article class="offer"><span class="save">ببلاش</span><h4>توصيل أول طلب</h4><p>أول طلب من الموقع توصيله مجاني داخل نفس المنطقة.</p><div class="price">0 جنيه</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="info-grid">
+      <div class="info"><b>مواعيد العمل</b><ul><li>السبت — الخميس: 9 الصبح لـ 12 بالليل</li><li>الجمعة: 2 العصر لـ 12 بالليل</li><li>العيادة: 5 العصر لـ 11 بالليل</li></ul></div>
+      <div class="info"><b>العنوان</b><p>مكان الصيدلية هنا — العنوان التفصيلي بيتحط في النسخة النهائية.<br>التوصيل لحد 10 كم من الصيدلية.</p></div>
+      <div class="info"><b>الدفع</b><ul><li>كاش عند الاستلام</li><li>فودافون كاش / إنستاباي</li><li>في العيادة: كاش</li></ul></div>
+      <div class="info"><b>تواصل</b><ul><li><a href="https://wa.me/201067763081" target="_blank" rel="noopener">واتساب: 01067763081</a></li><li>تليفون: 01067763081</li><li>الرد على الرسائل طول اليوم</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--mint)">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">آراء العملاء</span><h2>كلام الناس عن الصيدلية (أمثلة)</h2></div>
+    <div class="rev-grid">
+      <article class="rev"><div class="stars">★★★★★</div><p>"بعت الروشتة على واتساب والدوا وصلني في ساعة. أحسن حاجة إن مفيش مشوار."</p><div class="who"><i>أ</i><span>أحمد · نفس المنطقة</span></div></article>
+      <article class="rev"><div class="stars">★★★★★</div><p>"حجزت عند دكتور الباطنة من الموقع، والدكتور كلمني يأكد الميعاد. منظمين."</p><div class="who"><i>ن</i><span>نهى · نفس المنطقة</span></div></article>
+      <article class="rev"><div class="stars">★★★★☆</div><p>"الأسعار مكتوبة قدام كل دوا، وده اللي خلاني أطلب من غير ما أسأل."</p><div class="who"><i>م</i><span>محمود · نفس المنطقة</span></div></article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="margin-bottom:10px">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M10 3h4v6h6v4h-6v6h-4v-6H4V9h6z"/></svg></span>
+          <span><b style="color:#fff">صيدلية النور</b><span style="color:#7fa79d">دواك ودكتورك في مكان واحد</span></span>
+        </div>
+        <p style="font-size:.84rem;max-width:38ch">صفحة نموذجية للعرض: طلب أدوية على واتساب، عيادة بأطباء، وتوصيل. كل الأسماء والأسعار أمثلة.</p>
+      </div>
+      <div><h4>الصفحة</h4><ul><li><a href="#meds">الأدوية</a></li><li><a href="#clinic">الأطباء</a></li><li><a href="#offers">العروض</a></li><li><a href="#booking">حجز</a></li></ul></div>
+      <div><h4>تواصل</h4><ul><li><a href="https://wa.me/201067763081" target="_blank" rel="noopener">واتساب: 01067763081</a></li><li>مواعيد: 9 ص — 12 م</li><li>العيادة: 5 م — 11 م</li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> صيدلية النور — صفحة تجريبية.</span>
+      <span>نموذج تجريبي · صفحة واحدة · تعمل على الموبايل</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.15h-.01c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.22.84.86-3.14-.2-.32a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+  <span>كلّم الصيدلية</span>
+</a>
+<div class="toast" id="toast">تم</div>
+
+<script>
+const WA = "201067763081";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+$("#yr").textContent = new Date().getFullYear();
+function waLink(t){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t); }
+$("#waFloat").href = waLink("السلام عليكم، عايز أستفسر عن دوا أو أحجز عند دكتور.");
+$("#waOrderTop").href = waLink("السلام عليكم، عايز أطلب دوا.");
+
+/* menu + header */
+const menu = $("#menu");
+$("#burger").addEventListener("click", () => menu.classList.toggle("on"));
+$$("#menu a").forEach(a => a.addEventListener("click", () => menu.classList.remove("on")));
+
+/* toast */
+let tT;
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tT); tT=setTimeout(()=>t.classList.remove("on"),2000); }
+
+/* data */
+const MEDS = [
+  {id:1,  n:"بنادول إكسترا 24 قرص",      cat:"pain",  d:"مسكن وخافض حرارة للصداع وآلام الجسم", p:38, tag:"الأكثر طلبًا"},
+  {id:2,  n:"كتافلام 50 مجم",             cat:"pain",  d:"مسكن قوي للالتهابات وآلام المفاصل", p:45},
+  {id:3,  n:"فولتارين جل 50 جم",          cat:"pain",  d:"جل موضعي لآلام العضلات والظهر", p:95},
+  {id:4,  n:"كونجستال 20 قرص",            cat:"cold",  d:"لأعراض البرد والرشح والاحتقان", p:32},
+  {id:5,  n:"كلاريتين 10 مجم",            cat:"cold",  d:"مضاد هيستامين لحساسية الأنف والجلد", p:60},
+  {id:6,  n:"أوتريفين نقط أنف",           cat:"cold",  d:"فتح الأنف المسدود بسرعة", p:28},
+  {id:7,  n:"أنتينال 12 كبسولة",          cat:"digest",d:"لعلاج الإسهال والنزلات المعوية", p:40},
+  {id:8,  n:"كونترولوك 20 مجم",           cat:"digest",d:"لحرقة المعدة والحموضة الزائدة", p:85},
+  {id:9,  n:"دومبي 10 مجم",               cat:"digest",d:"للغثيان وحركة المعدة", p:35},
+  {id:10, n:"فيتامين سي 1000 فوار",       cat:"vit",   d:"مناعة وطاقة، 20 قرص فوار", p:70, tag:"عرض"},
+  {id:11, n:"فيتامين د 50000 وحدة",       cat:"vit",   d:"كبسولة أسبوعية لنقص فيتامين د", p:55},
+  {id:12, n:"أوميجا 3 بلس",               cat:"vit",   d:"زيت سمك للقلب والتركيز", p:180},
+  {id:13, n:"بيتادين مرهم مطهر",          cat:"skin",  d:"مطهر للجروح والحروق البسيطة", p:42},
+  {id:14, n:"مرطب يوريا 10%",             cat:"skin",  d:"لخشونة الجلد وجفاف الكعبين", p:88},
+  {id:15, n:"كريم واقي شمس SPF 50",       cat:"skin",  d:"حماية من الشمس لكل أنواع البشرة", p:210},
+  {id:16, n:"سيتال شراب أطفال",           cat:"baby",  d:"خافض حرارة للأطفال بمنكّه فراولة", p:30},
+  {id:17, n:"حفاضات أطفال مقاس 3",        cat:"baby",  d:"عبوة 30 حفاضة، ناعمة على البشرة", p:150},
+  {id:18, n:"غسول يدين مطهر 500 مل",      cat:"care",  d:"تنظيف وتعقيم، بريحه خفيفة", p:65},
+];
+const CAT = {all:"كل الأدوية", pain:"مسكنات", cold:"برد وحساسية", digest:"جهاز هضمي", vit:"فيتامينات", skin:"جلدية", baby:"أطفال", care:"عناية شخصية"};
+let cat = "all", term = "";
+
+/* cart */
+const CKEY = "nour_cart_v1";
+let cart = JSON.parse(localStorage.getItem(CKEY) || "[]");
+function saveCart(){ localStorage.setItem(CKEY, JSON.stringify(cart)); }
+function cartTotal(){ return cart.reduce((s,i) => s + i.p * i.q, 0); }
+function cartQty(){ return cart.reduce((s,i) => s + i.q, 0); }
+function renderCart(){
+  $("#cartCount").textContent = cartQty();
+  const box = $("#cartItems");
+  if (!cart.length){ box.innerHTML = '<div class="empty-cart">السلة فاضية — اختار دوا من المنيو.</div>'; }
+  else {
+    box.innerHTML = cart.map(i => `
+      <div class="ci" data-id="${i.id}">
+        <b>${i.n}</b>
+        <div class="line-price">${i.p * i.q} جنيه</div>
+        <small>${i.p} جنيه للعلبة</small>
+        <div class="qty">
+          <button data-act="minus" aria-label="أقل">−</button>
+          <span>${i.q}</span>
+          <button data-act="plus" aria-label="أكتر">+</button>
+        </div>
+      </div>`).join("");
+  }
+  $("#cartTotal").textContent = cartTotal() + " جنيه";
+  const msg = "السلام عليكم، عايز أطلب من صيدلية النور:\n" + (cart.length
+    ? cart.map(i => "• " + i.n + " × " + i.q + " = " + (i.p * i.q) + " جنيه").join("\n") + "\n\nالإجمالي: " + cartTotal() + " جنيه"
+    : "(السلة فاضية)") + "\n\nالاسم:\nالعنوان:\nطريقة الدفع: كاش عند الاستلام";
+  $("#waOrder").href = waLink(msg);
+}
+$("#cartItems").addEventListener("click", e => {
+  const btn = e.target.closest("button"); if (!btn) return;
+  const id = +btn.closest(".ci").dataset.id;
+  const item = cart.find(i => i.id === id); if (!item) return;
+  if (btn.dataset.act === "plus") item.q++;
+  else { item.q--; if (item.q <= 0) cart = cart.filter(i => i.id !== id); }
+  saveCart(); renderCart(); renderMeds();
+});
+$("#clearCart").addEventListener("click", () => { cart = []; saveCart(); renderCart(); renderMeds(); toast("السلة اتفضت"); });
+$("#cartBtn").addEventListener("click", () => $("#drawer").classList.add("on"));
+$$("[data-close]").forEach(el => el.addEventListener("click", () => $("#drawer").classList.remove("on")));
+addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer").classList.remove("on"); });
+
+/* meds grid */
+function renderMeds(){
+  const list = MEDS.filter(m => (cat === "all" || m.cat === cat) &&
+    (!term || m.n.includes(term) || m.d.includes(term)));
+  $("#medGrid").innerHTML = list.length ? list.map(m => {
+    const inCart = cart.find(i => i.id === m.id);
+    return `<article class="med">
+      ${m.tag ? `<span class="tag">${m.tag}</span>` : ""}
+      <div class="thumb">${CAT[m.cat]}</div>
+      <h4>${m.n}</h4>
+      <div class="desc">${m.d}</div>
+      <div class="bottom">
+        <div class="price">${m.p} <small>جنيه</small></div>
+        <button class="add ${inCart ? "added" : ""}" data-id="${m.id}">${inCart ? "في السلة ✓" : "أضف للسلة"}</button>
+      </div>
+    </article>`;
+  }).join("") : `<div class="empty">مفيش دوا بالاسم ده. جرّب اسم تاني أو ابعتلنا على واتساب.</div>`;
+  $$("#medGrid .add").forEach(b => b.addEventListener("click", () => addToCart(+b.dataset.id)));
+}
+function addToCart(id){
+  const m = MEDS.find(x => x.id === id); if (!m) return;
+  const item = cart.find(i => i.id === id);
+  if (item) item.q++; else cart.push({id:m.id, n:m.n, p:m.p, q:1});
+  saveCart(); renderCart(); renderMeds();
+  toast(m.n + " اتضاف للسلة");
+}
+$$("#medChips button").forEach(b => b.addEventListener("click", () => {
+  $$("#medChips button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); cat = b.dataset.cat; renderMeds();
+}));
+$("#medSearch").addEventListener("input", e => { term = e.target.value.trim(); renderMeds(); });
+$("#heroSearch").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("#heroSearchInput").value.trim();
+  term = v; $("#medSearch").value = v;
+  $$("#medChips button").forEach(x => x.classList.toggle("on", x.dataset.cat === "all"));
+  cat = "all"; renderMeds();
+  $("#meds").scrollIntoView({behavior:"smooth"});
+});
+
+/* doctors */
+const DOCS = [
+  {n:"د. هشام عبد الرحمن", s:"internal", sn:"باطنة",  days:"السبت والثلاثاء", time:"6 م — 10 م", fee:150},
+  {n:"د. منى شاكر",        s:"internal", sn:"باطنة",  days:"الأحد والأربع",  time:"7 م — 11 م", fee:180},
+  {n:"د. كريم فؤاد",       s:"dental",   sn:"أسنان",  days:"يوميًا",          time:"5 م — 10 م", fee:200},
+  {n:"د. سارة عبد الله",   s:"kids",     sn:"أطفال",  days:"الاثنين والخميس", time:"6 م — 10 م", fee:160},
+  {n:"د. أحمد الشريف",     s:"ent",      sn:"أنف وأذن وحنجرة", days:"الثلاثاء والجمعة", time:"7 م — 10 م", fee:200},
+  {n:"د. ياسمين مصطفى",    s:"skin",     sn:"جلدية",  days:"الأربع والسبت",  time:"6 م — 9 م",  fee:220},
+  {n:"د. هالة رشدي",       s:"women",    sn:"نساء وتوليد", days:"الأحد والثلاثاء", time:"5 م — 9 م", fee:250},
+  {n:"د. طارق سليم",       s:"dental",   sn:"أسنان",  days:"الاثنين والأربع", time:"5 م — 9 م",  fee:180},
+];
+let spec = "all";
+function renderDocs(){
+  const list = DOCS.filter(d => spec === "all" || d.s === spec);
+  $("#docGrid").innerHTML = list.map(d => `
+    <article class="doc">
+      <div class="top"><div class="av">${d.n.split(" ")[1] ? d.n.split(" ")[1][0] : "د"}</div>
+        <div><h4>${d.n}</h4><div class="spec">${d.sn}</div></div></div>
+      <div class="info">
+        <span>🗓 ${d.days}</span>
+        <span>🕒 ${d.time}</span>
+        <span>📍 العيادة جوه الصيدلية</span>
+      </div>
+      <div class="row">
+        <div class="fee">${d.fee} جنيه <small>رسوم الكشف</small></div>
+        <a class="btn btn-line btn-sm" href="${waLink("السلام عليكم، عايز أحجز عند " + d.n + " (" + d.sn + ") في العيادة.")}" target="_blank" rel="noopener">احجز</a>
+      </div>
+    </article>`).join("");
+}
+$$("#docTabs button").forEach(b => b.addEventListener("click", () => {
+  $$("#docTabs button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); spec = b.dataset.s; renderDocs();
+}));
+
+/* booking */
+$("#bookForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim();
+  if (!name || !phone){ toast("اكتب اسمك ورقمك الأول"); return; }
+  const msg = "السلام عليكم، عايز أحجز في عيادة صيدلية النور.\nالاسم: " + name + "\nالموبايل: " + phone +
+    "\nالتخصص: " + $("#fSpec").value + "\nاليوم: " + $("#fDay").value +
+    ($("#fNote").value.trim() ? "\nملاحظة: " + $("#fNote").value.trim() : "");
+  window.open(waLink(msg), "_blank");
+  toast("جهزتلك رسالة الحجز على واتساب");
+});
+
+renderMeds(); renderCart(); renderDocs();
+</script>
+</body>
+</html>
